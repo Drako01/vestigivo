@@ -2,6 +2,11 @@
 
 All notable changes to Vestigivo RCA are documented here.
 
+## [0.3.0] — 2026-12-06
+
+### AI agents (MCP)
+- Read-only MCP server (`dist/mcp.mjs`, built with `@armotusitio/mcp-kit`): `vestigivo_analyze_evidence` reads project log and trace files with the same parser, redaction and correlation as the Control Center and returns the timeline, exact correlations and limitations. It never saves a case, contacts a provider or claims a root cause, so Lola in the ArmotuSitio IDE runs it without asking. The package declares it under `armotusitio.mcp`, with its tool manifest in `dist/mcp-tools.json`.
+
 ## [0.2.0] — 2026-11-10 (upgrade candidate; not yet published)
 
 ### Evidence integrity and import transparency
