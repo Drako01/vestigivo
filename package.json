@@ -2,7 +2,7 @@
   "name": "vestigivo",
   "displayName": "Vestigivo RCA",
   "description": "Local-first Incident Intelligence & Root Cause Analysis with explicit evidence states.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "armotusitio",
   "license": "MIT",
   "private": true,
@@ -85,25 +85,40 @@
       }
     }
   },
+  "armotusitio": {
+    "mcp": {
+      "protocol": 1,
+      "command": "node",
+      "args": [
+        "dist/mcp.mjs",
+        "mcp"
+      ],
+      "tools": "dist/mcp-tools.json"
+    }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test dist/test/*.test.js",
-    "package:vsix": "npm run build && vsce package --no-dependencies",
-    "check": "npm run build && node --experimental-test-coverage --test-coverage-include=dist/src/core/*.js --test-coverage-lines=85 --test-coverage-branches=80 --test dist/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.mcp.json",
+    "test": "npm run build && npm run build:mcp && node --test dist/test/*.test.js test/*.test.mjs",
+    "package:vsix": "npm run build && npm run build:mcp && vsce package --no-dependencies",
+    "check": "npm run build && npm run build:mcp && node --experimental-test-coverage --test-coverage-include=dist/src/core/*.js --test-coverage-lines=85 --test-coverage-branches=80 --test dist/test/*.test.js test/*.test.mjs",
     "brand:verify": "node scripts/verify-brand.cjs",
     "screenshots:verify": "node scripts/verify-readme-screenshots.cjs",
     "test:coverage": "npm run check",
     "test:host": "node dist/test/host/run.js",
     "test:vsix-host": "node dist/test/host/installed.js",
-    "benchmark": "node scripts/benchmark.cjs"
+    "benchmark": "node scripts/benchmark.cjs",
+    "build:mcp": "node scripts/build-mcp.mjs",
+    "vscode:prepublish": "npm run build && npm run build:mcp"
   },
   "devDependencies": {
+    "@armotusitio/mcp-kit": "^0.1.1",
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.96.0",
+    "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^3.2.0",
-    "typescript": "^5.7.3",
-    "@vscode/test-electron": "^3.1.0"
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.3"
   },
   "repository": {
     "type": "git",

@@ -45,7 +45,7 @@ Incidents often involve several services, timestamps with differing precision, i
 
 Vestigivo turns selected evidence into a **traceable, bounded investigation**. It records where each observation came from and explicitly marks missing or ambiguous information. It never performs automatic remediation, uploads local logs or claims that correlation proves causation.
 
-## Current capabilities (0.2.0)
+## Current capabilities (0.3.0)
 
 | Area | What it does |
 | --- | --- |
@@ -60,6 +60,7 @@ Vestigivo turns selected evidence into a **traceable, bounded investigation**. I
 | **Git context** | Optional, read-only recent history in trusted workspaces; never automatically attributes a problem to a commit |
 | **External context** | Optional read-only Sentry issues and Grafana Cloud annotations, with per-read consent and tokens stored in VS Code SecretStorage |
 | **Interface** | Central editor Control Center with English/Spanish navigation, VS Code theme tokens, keyboard tab switching and no external scripts |
+| **AI agents (MCP)** | `vestigivo_analyze_evidence` gives Lola in the ArmotuSitio IDE, Claude Code, Codex and any MCP client the redacted timeline and exact correlations of project log files. It only reads: nothing is saved and no provider is contacted. Start it with `node dist/mcp.mjs mcp` from the extension folder |
 
 ## Control Center
 
